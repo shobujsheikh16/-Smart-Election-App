@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Election Portal 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <header>
+        <div id="back-btn" class="back-icon hidden" onclick="goBack()"><span>⬅️</span></div>
+        <div class="header-content">
+            <h1 id="header-title">EC Bangladesh</h1>
+            <p>Smart Management System</p>
+        </div>
+        <div class="gov-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Government_Seal_of_Bangladesh.svg" alt="Gov Logo">
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div id="home-menu" class="content-section active-section">
+            <div class="hero-banner">
+                <h2>General Election 2026</h2>
+                <p>Digital Management & Secure Voting</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="showSubSection('bd-info-section', 'About Bangladesh')">
+                    <div class="icon-circle">🇧🇩</div><span class="label">About BD</span>
+                </div>
+                <div class="menu-item" onclick="showSubSection('center-section', 'Voter Search')">
+                    <div class="icon-circle">📍</div><span class="label">Voter Center</span>
+                </div>
+                <div class="menu-item" onclick="showSubSection('candidate-section', 'Candidates')">
+                    <div class="icon-circle">👥</div><span class="label">Candidates</span>
+                </div>
+                <div class="menu-item" onclick="showSubSection('old-election-section', 'Old Election')">
+                    <div class="icon-circle">📜</div><span class="label">Old Election</span>
+                </div>
+                <div class="menu-item" onclick="showSubSection('law-section', 'Election Laws')">
+                    <div class="icon-circle">⚖️</div><span class="label">Laws</span>
+                </div>
+                <div class="menu-item" onclick="showSubSection('notice-section', 'Notice Board')">
+                    <div class="icon-circle">📢</div><span class="label">Notices</span>
+                </div>
+                <div class="menu-item" onclick="showSubSection('settings-section', 'Settings')">
+                    <div class="icon-circle">⚙️</div><span class="label">Settings</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="bd-info-section" class="content-section">
+            <div class="card p-20">
+                <h3>Bangladesh: 64 Districts</h3>
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px;">Select a district to see its unique features and image.</p>
+                <div id="district-grid" class="dist-grid"></div>
+                <div id="district-detail" class="dist-detail-box hidden">
+                    <button class="btn-primary" onclick="closeDist()">Back to Districts</button>
+                    <div id="dist-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="center-section" class="content-section">
+            <div class="card p-20">
+                <h3>Voter Search</h3>
+                <label>Enter NID Number:</label>
+                <input type="number" id="nidInput" placeholder="Ex: 1001">
+                <label style="margin-top:10px; display:block;">Enter Date of Birth:</label>
+                <input type="date" id="dobInput">
+                <button class="btn-primary" onclick="findVoter()">Search Now</button>
+                <div id="result-box"></div>
+            </div>
+        </div>
+
+        <div id="candidate-section" class="content-section">
+            <div class="card p-20">
+                <h3>Regional Candidates</h3>
+                <select id="distSelect" onchange="updateThana()"><option value="">Select District</option></select>
+                <select id="thanaSelect" onchange="updateCandidates()"><option value="">Select Thana</option></select>
+                <div id="cand-list"></div>
+            </div>
+        </div>
+
+        <div id="old-election-section" class="content-section">
+            <div class="card p-20">
+                <h3>Previous Elections</h3>
+                <div class="notice-card" style="border-left-color: #2196f3;"><b>2024 Election:</b> Digital slips implemented nationwide.</div>
+                <div class="notice-card" style="border-left-color: #2196f3;"><b>2018 Election:</b> First significant EVM usage in several seats.</div>
+            </div>
+        </div>
+
+        <div id="law-section" class="content-section">
+            <div class="card p-20">
+                <h3>20 Official Election Laws</h3>
+                <div id="lawList"></div>
+            </div>
+        </div>
+
+        <div id="notice-section" class="content-section">
+            <div class="card p-20">
+                <h3>20 Latest Notices</h3>
+                <div id="noticeList"></div>
+            </div>
+        </div>
+
+        <div id="settings-section" class="content-section">
+            <div class="phone-settings">
+                <div class="setting-group">
+                    <p class="group-title">Display & System</p>
+                    <div class="setting-row"><span>🌙 Dark Mode</span><label class="switch"><input type="checkbox" onchange="toggleDarkMode()"><span class="slider"></span></label></div>
+                    <div class="setting-row"><span>🌐 Language</span><span class="val">English (US) ></span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="goBack()">🏠<span>Home</span></div>
+        <div class="nav-item" onclick="showSubSection('notice-section', 'Notices')">📢<span>Notices</span></div>
+        <div class="nav-item" onclick="showSubSection('settings-section', 'Settings')">⚙️<span>Settings</span></div>
+    </nav>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
